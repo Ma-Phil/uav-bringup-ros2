@@ -1,0 +1,27 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7344d08..99a74c1 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,7 @@
+ # judge which cmake codes to use 
++if(NOT DEFINED ROS_EDITION)
++  set(ROS_EDITION "ROS2")
++endif()
+ if(ROS_EDITION STREQUAL "ROS1")
+ 
+   # Copyright(c) 2019 livoxtech limited.
+@@ -196,9 +199,12 @@ else(ROS_EDITION STREQUAL "ROS2")
+     set(CMAKE_C_STANDARD 99)
+   endif()
+ 
+-  # Default to C++14
++  # Default to C++17 for ROS 2 Jazzy
+   if(NOT CMAKE_CXX_STANDARD)
+-    set(CMAKE_CXX_STANDARD 14)
++    set(CMAKE_CXX_STANDARD 17)
++  endif()
++  if(NOT DISTRO_ROS)
++    set(DISTRO_ROS "jazzy")
+   endif()
+ 
+   list(INSERT CMAKE_MODULE_PATH 0 "${PROJECT_SOURCE_DIR}/cmake/modules")

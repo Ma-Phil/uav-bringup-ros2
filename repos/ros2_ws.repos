@@ -1,0 +1,14 @@
+# External ROS 2 packages (fetched into src/external/)
+repositories:
+  livox_ros_driver2:
+    type: git
+    url: https://github.com/Livox-SDK/livox_ros_driver2.git
+    version: 1.2.6 # 13eb05e4e6dd7a765b934d0c5fd6236676a57b49
+  point_lio_ros2:
+    type: git
+    url: https://github.com/dfloreaa/point_lio_ros2.git
+    version: a8e2d0d5090af97ead8dd4fac3d37cf3dbb33ff7
+  realsense-ros:
+    type: git
+    url: https://github.com/IntelRealSense/realsense-ros.git
+    version: 4.59.2 # 960306819f45006ca3f903aa046bed32c509679a

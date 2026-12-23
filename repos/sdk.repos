@@ -1,0 +1,22 @@
+# Non-ROS C/C++ SDKs and offline build sub-dependencies (fetched into third_party/)
+repositories:
+  Livox-SDK2:
+    type: git
+    url: https://github.com/Livox-SDK/Livox-SDK2.git
+    version: v1.3.1 # f5d9375f84efe2b15bc0a052d3e18482ed13adf4
+  librealsense:
+    type: git
+    url: https://github.com/IntelRealSense/librealsense.git
+    version: v2.59.2 # e535e2445cfd00c31f67761ec13e0f99cb31c2dc
+  libdeflate:
+    type: git
+    url: https://github.com/ebiggers/libdeflate.git
+    version: v1.25 # c8c56a20f8f621e6a966b716b31f1dedab6a41e3
+  fastcdr:
+    type: git
+    url: https://github.com/eProsima/Fast-CDR.git
+    version: v1.0.25 # d6069f345be2e5b34534815a82c3ecfaecb37406
+  yaml-cpp:
+    type: git
+    url: https://github.com/jbeder/yaml-cpp.git
+    version: yaml-cpp-0.7.0 # 0579ae3d976091d7d664aa9d2527e0d0cff25763

@@ -1,0 +1,23 @@
+diff --git a/CMake/external_yaml_cpp.cmake b/CMake/external_yaml_cpp.cmake
+index 247ff22..6e0e80e 100644
+--- a/CMake/external_yaml_cpp.cmake
++++ b/CMake/external_yaml_cpp.cmake
+@@ -1,4 +1,12 @@
+ # Fetch yaml-cpp headers for rosbag2 metadata parsing
++if(DEFINED YAML_CPP_LOCAL_DIR AND EXISTS "${YAML_CPP_LOCAL_DIR}/include")
++    set(yaml_cpp_SOURCE_DIR "${YAML_CPP_LOCAL_DIR}")
++    if(NOT TARGET yaml_cpp)
++        add_custom_target(yaml_cpp)
++    endif()
++    set(HEADER_DIR_YAML_CPP ${yaml_cpp_SOURCE_DIR}/include)
++else()
++# Fetch yaml-cpp headers for rosbag2 metadata parsing
+ 
+ if(NOT TARGET yaml_cpp)
+     include(ExternalProject)
+@@ -18,3 +26,5 @@ set(yaml_cpp_SOURCE_DIR ${SOURCE_DIR})
+ set(HEADER_DIR_YAML_CPP
+     ${yaml_cpp_SOURCE_DIR}/include
+ )
++
++endif()

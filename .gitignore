@@ -1,0 +1,14 @@
+# External fetched sources (managed via repos/*.repos + patches/)
+third_party/
+src/external/
+
+# ROS 2 colcon build artifacts
+build/
+install/
+log/
+
+# Python / editor / OS junk
+__pycache__/
+*.pyc
+.vscode/
+*.swp

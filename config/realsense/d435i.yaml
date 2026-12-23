@@ -1,0 +1,13 @@
+# Flat key-value YAML required by realsense2_camera/launch/rs_launch.py (do NOT wrap under camera/ros__parameters)
+enable_color: true
+enable_depth: true
+enable_infra1: false
+enable_infra2: false
+enable_gyro: false
+enable_accel: false
+enable_sync: false
+align_depth.enable: true
+pointcloud.enable: false
+rgb_camera.color_profile: "640x480x30"
+depth_module.depth_profile: "640x480x30"
+initial_reset: true
