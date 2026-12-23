@@ -14,16 +14,6 @@
 
 ---
 
-## 核心设计特点
-
-- **轻量、可审计的仓库组织**：不将体积庞大的第三方仓库直接拷入 Git，而是通过 `repos/*.repos`（`vcstool`）严格锁定上游 tag/commit，所有对上游代码的修改均以清晰可读的统一补丁形式存放在 `patches/` 下，便于审计与复现。
-- **彻底免疫高内核的 RealSense D435i（`RSUSB` 后端）**：从源码编译 `librealsense v2.59.2` 并强制开启 `-DFORCE_RSUSB_BACKEND=ON`（纯用户态 `libusb` 通信），摆脱 Ubuntu 24.04 HWE 高内核（实测覆盖 Linux `7.0.0-56-generic`）的 DKMS 补丁限制，并配合 `uvcvideo` 黑名单与 `initial_reset: true` 消除内核与用户态驱动竞态。
-- **零返工兼容 PX4 `v1.13.3`**：保留 `ros-jazzy-mavros` 路线（PX4 `v1.13.3` 尚未引入 `uXRCE-DDS`），通过 `namespace:=mavros` 完整保持 `/mavros/*` 话题约定，并内置自研 `vision_pose_bridge` 节点（严格匹配实测 QoS、NaN/Inf 防护与刚体相似变换偏航补偿）。
-- **20 Hz 实时激光定位输出**：默认以 `publish_freq:=20.0 Hz` 驱动 Livox Mid-360（约 `10,000 点/帧`，缓冲延迟由 100 ms 减半至 50 ms）→ **20 Hz Point-LIO** → **20 Hz `/mavros/vision_pose/pose`** → **30 Hz PX4 EKF2 `/mavros/local_position/odom`**。
-- **机载安全 DDS 隔离**：默认切换为 **CycloneDDS**（`rmw_cyclonedds_cpp`），配合独立 `ROS_DOMAIN_ID` 与 `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`，防止实验室多机串话题及雷达网口 UDP 组播干扰。
-
----
-
 ## 系统架构与数据链路
 
 ```mermaid

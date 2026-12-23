@@ -14,16 +14,6 @@ This repository is the **ROS 2 Jazzy** onboard companion stack corresponding to 
 
 ---
 
-## Features & Design Highlights
-
-- **Light, Auditable Repository Pattern**: Third-party upstream repositories are never vendored into Git. Instead, exact tags/commits are pinned via `repos/*.repos` (`vcstool`), and every single modification to upstream code lives as an auditable unified diff under `patches/`.
-- **Kernel-Agnostic RealSense D435i (`RSUSB`)**: Compiles `librealsense v2.59.2` with `-DFORCE_RSUSB_BACKEND=ON` (pure user-space `libusb`), completely immune to Ubuntu 24.04 HWE rolling kernels (tested on Linux `7.0.0-56-generic`), paired with a `uvcvideo` blacklist and `initial_reset: true` to prevent kernel/libusb endpoint races.
-- **Zero-Regression PX4 `v1.13.3` Integration**: Retains `ros-jazzy-mavros` (PX4 `v1.13.3` predates `uXRCE-DDS`), forces `namespace:=mavros` to preserve `/mavros/*` topic parity, and includes a dedicated `vision_pose_bridge` with empirically matched QoS, NaN/Inf guards, and rigid-body mounting yaw conjugation.
-- **20 Hz Real-Time LiDAR Odometry**: Drives Livox Mid-360 at `publish_freq:=20.0 Hz` (`~10,000 pts/scan`, 50 ms buffering latency) → **20 Hz Point-LIO** → **20 Hz `/mavros/vision_pose/pose`** → **30 Hz PX4 EKF2 `/mavros/local_position/odom`**.
-- **Onboard-Safe DDS Isolation**: Defaults to **CycloneDDS** (`rmw_cyclonedds_cpp`), dedicated `ROS_DOMAIN_ID`, and `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` to prevent multi-robot lab cross-talk and UDP multicast interference on the LiDAR Ethernet port.
-
----
-
 ## System Architecture
 
 ```mermaid
